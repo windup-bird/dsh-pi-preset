@@ -1,7 +1,7 @@
 {
   "name": "@windup-bird/dsh-pi-preset",
   "version": "0.1.0",
-  "description": "Pi: a lightweight, pi-style agent preset for DeepSeek Harness Web profiles.",
+  "description": "Pi风格的工具组合，轻量和高缓存命中",
   "type": "module",
   "license": "MIT",
   "keywords": [
@@ -19,6 +19,7 @@
     }
   },
   "files": [
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "README.md"
   ]
 }

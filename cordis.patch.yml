@@ -1,4 +1,4 @@
-# Pi: a lightweight, pi-style agent preset for DeepSeek Harness.
+# DSP: a Pi-style, lightweight agent preset for DeepSeek Harness.
 #
 # This bundle only declares an agent preset. It does not change the host
 # composition, provider, model, permission defaults, or any other session.
@@ -16,8 +16,8 @@
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: pi
-        name: Pi
-        description: Lightweight pi-style coding agent with a minimal tool surface.
+        name: DSP
+        description: Pi风格的工具组合，轻量和高缓存命中
         order: 0
         plugins:
           - id: persona
