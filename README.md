@@ -10,19 +10,15 @@
 
 ## 安装
 
-需要 DSH 0.2.2-rc.1 这一代，并且 profile 已经包含 dsh-base 和 dsh-web-app。发布到 npm 后，在目标 profile 里执行：
+需要 DSH 0.2.2-rc.1 这一代，并且 profile 已经包含 dsh-base 和 dsh-web-app。这个包不发布到 npm，直接把仓库 clone 或拷贝到目标机器，然后在该机器上安装本地目录：
 
-```text
-plugin_manager install_bundle @windup-bird/dsh-pi-preset@0.1.0
+```bash
+dsh plugin --profile web add /path/to/dsh-pi-preset
 ```
 
-如果还没发布，也可以把仓库 clone 到本地，然后安装目录：
+dsh plugin 会转发给 pnpm，并把声明了 dsh.bundle 的目录写进 profile 的 dsh.profile.bundles。注意不是 pnpm --profile，pnpm 不认识 profile；直接 pnpm add 只会装依赖，不会把包注册成 profile bundle。Web UI 和 agent 里的 plugin_manager install_bundle 也可以用同样的本地路径。
 
-```text
-plugin_manager install_bundle /path/to/dsh-pi-preset
-```
-
-装好后新建会话，在 preset 选择器里选 DSP。
+装完后重启 dsh web，新建会话，在 preset 选择器里选 DSP。其他设备也是同样的流程，不需要 npm 账号或 registry。
 
 ## 限制
 

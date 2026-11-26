@@ -1,6 +1,7 @@
 {
   "name": "@windup-bird/dsh-pi-preset",
   "version": "0.1.0",
+  "private": true,
   "description": "Pi风格的工具组合，轻量和高缓存命中",
   "type": "module",
   "license": "MIT",
