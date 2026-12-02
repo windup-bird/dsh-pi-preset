@@ -5,8 +5,9 @@
 # Install it into the profile whose bundles already provide the referenced
 # plugins (dsh-base + dsh-web-app do).
 #
-# Tools: read, read_image, bash, edit, write, grep, glob, web_fetch.
-# web_search is also configured and appears when a search credential is ready.
+# Tools: read, read_image, bash (POSIX) / pwsh (Windows), edit, write, grep,
+# glob, web_fetch. web_search is also configured and appears when a search
+# credential is ready.
 # Kept: AGENTS.md/CLAUDE.md instructions, compaction, concise pi-style prompt.
 # Dropped: MCP, subagents, plan mode, todo, goals, jobs, schedule, skills,
 # ask_user, present, apply_patch, background jobs.
@@ -28,9 +29,11 @@
                 Help the user inspect files, run commands, and modify code.
 
                 Work directly. Read a file before changing it, keep edits focused,
-                and verify with the project's own checks. Use bash for shell work
-                and grep/glob for locating code. Do not create planning documents,
-                TODO lists, subagents, or workflows unless the user asks for them.
+                and verify with the project's own checks. Use the shell tool for
+                shell work — it is `bash` on POSIX and `pwsh` on Windows, so write
+                the dialect it actually runs — and grep/glob for locating code.
+                Do not create planning documents, TODO lists, subagents, or
+                workflows unless the user asks for them.
               suffix: |-
                 Be concise in your responses. Show file paths clearly when working with files.
               includeRuntimeContext: false
@@ -38,8 +41,19 @@
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
               maxBytes: 65536
+          # The shell tool follows the platform: the bash executor is POSIX-only
+          # and dsh-pwsh-sandbox backs the Windows shell seam, so mount exactly
+          # one tool per platform. Mounting tool-bash on win32 leaves a
+          # bash-described tool driving pwsh.
           - id: tool-bash
             name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+            config:
+              enableRunInBackground: false
+              promoteOnTimeout: false
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
             config:
               enableRunInBackground: false
               promoteOnTimeout: false

@@ -4,9 +4,9 @@
 
 ## 包含什么
 
-挂载 read、read_image、bash、edit、write、grep、glob、web_fetch 这几个工具；web_search 也配置了，有搜索凭据时会自动出现。项目指令通过 AGENTS.md 和 CLAUDE.md 读取，保留 compaction 和 /compact。persona 用英文的 Pi 风格提示词，UI 名称和说明是中文。工具和提示词保持稳定，便于 prompt cache 命中。
+挂载 read、read_image、bash、edit、write、grep、glob、web_fetch 这几个工具；web_search 也配置了，有搜索凭据时会自动出现。shell 工具按平台二选一：Linux/macOS 上是 bash，Windows 上是 pwsh（`dsh-bash-local` 只支持 POSIX，Windows 的 shell 接缝由 `dsh-pwsh-sandbox` 提供）。项目指令通过 AGENTS.md 和 CLAUDE.md 读取，保留 compaction 和 /compact。persona 用英文的 Pi 风格提示词，UI 名称和说明是中文。工具和提示词保持稳定，便于 prompt cache 命中。
 
-不挂 MCP、subagent、workflow、plan mode、todo、goal、jobs、schedule、skills、ask_user、present 和 apply_patch，bash 也不提供后台任务。这样工具 schema 和上下文都比 standard preset 小。
+不挂 MCP、subagent、workflow、plan mode、todo、goal、jobs、schedule、skills、ask_user、present 和 apply_patch，shell 工具也不提供后台任务。这样工具 schema 和上下文都比 standard preset 小。
 
 ## 安装
 
